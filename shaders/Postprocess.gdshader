@@ -226,10 +226,10 @@ float line_mask(vec2 screen_uv, vec2 pixel_size, mat4 inv_proj, mat4 inv_view) {
 	vec2 sample_step = pixel_size * line_width;
 
 	float depth_position = texture(depth_texture, screen_uv).r;
-	vec2 offset = vec2(0.0, cos((wp.x + tf(10.)) * 1.0) * 0.1);
-	offset = round(offset / pixel_size) * pixel_size;
+	// vec2 offset = vec2(0.0, cos((wp.x) * 0.1);
+	// offset = round(offset / pixel_size) * pixel_size;
 
-	vec2 uv = screen_uv + offset;
+	vec2 uv = screen_uv;
 
 	if (any(lessThan(uv, sample_step)) || any(greaterThan(uv, 1.0 - sample_step))) {
 		return 0.0;
@@ -237,7 +237,7 @@ float line_mask(vec2 screen_uv, vec2 pixel_size, mat4 inv_proj, mat4 inv_view) {
 
 	//float d = -view_position(uv, inv_proj).z;
 	//float r = d / camera_near(inv_proj);
-	float threshold = edge_threshold;// + depth_noise_scale * r * r;
+	float threshold = edge_threshold; // + depth_noise_scale * r * r;
 	return line_deviation(uv, sample_step, inv_proj) > threshold ? 1.0 : 0.0;
 }
 
